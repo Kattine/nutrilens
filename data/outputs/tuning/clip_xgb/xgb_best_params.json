@@ -1,0 +1,13 @@
+{
+  "best_value_macro_f1": 0.9679672329997888,
+  "best_params": {
+    "max_depth": 9,
+    "learning_rate": 0.1699766117182578,
+    "n_estimators": 229,
+    "subsample": 0.8242573913915695,
+    "colsample_bytree": 0.6467268378700024,
+    "min_child_weight": 9,
+    "reg_lambda": 0.00986905068180023
+  },
+  "n_trials": 40
+}

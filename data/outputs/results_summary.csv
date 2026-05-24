@@ -1,2 +1,4 @@
 model,split,macro_f1,top1_accuracy,top3_accuracy
 naive_majority,test,0.0236,0.1494,0.3678
+clip_xgb,test,0.9706,0.9701,0.9958
+clip_xgb,test,0.9724,0.9719,0.9958

@@ -45,21 +45,38 @@
 
 ---
 
-## Day 2 (Date: YYYY-MM-DD)
+## Day 2
 
 ### CLIP feature extraction
-- Model: ViT-B/32 pretrained on OpenAI weights
-- Device: ...
-- Time: ...
-- Output dims: 512
+- Model: ViT-B/32 (OpenAI weights)
+- Device: MPS (Apple Silicon)
+- Output dims: 512 (L2-normalized)
+- Time: ~5-8 min for all splits
 
-### XGBoost + Optuna tuning
-- Best Macro-F1 (val): ...
-- Best hyperparameters: ...
-- Test set results: ...
+### XGBoost + Optuna (40 trials)
+- Val Macro-F1: 0.9680
+- Test Macro-F1: **0.9724**
+- Test Top-1: 0.9719
+- Test Top-3: 0.9958
 
-### Observations
-- ...
+### Best hyperparameters
+- max_depth=9, lr=0.170, n_estimators=229
+- subsample=0.82, colsample_bytree=0.65
+- min_child_weight=9, reg_lambda=0.01
+
+### Key finding
+- Frozen CLIP + XGB > Singla 2016 GoogLeNet (83.6%) by +13.6pp
+- All per-class F1 > 0.95
+- **Benchmark is saturated** → reframe narrative: focus on interpretability and real-world robustness, not accuracy
+
+### Predicted vs actual confusion pairs
+- Predicted Rice↔Noodles confusion → DID NOT MATERIALIZE (Rice F1 = 0.9845)
+- Predicted Bread/Dessert/Dairy ambiguity → CONFIRMED (lowest 3 classes)
+- New finding: Egg is unexpectedly hard (varied forms)
+
+### TODO before Day 3
+- [ ] Collect ~35 real-world test images
+- [ ] Run CLIP feature extraction on real-world set too
 
 ---
 
