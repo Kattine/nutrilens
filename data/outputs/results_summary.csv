@@ -1,0 +1,2 @@
+model,split,macro_f1,top1_accuracy,top3_accuracy
+naive_majority,test,0.0236,0.1494,0.3678
