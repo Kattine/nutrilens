@@ -9,6 +9,8 @@ venv/
 # Data (large files; do not commit)
 data/raw/
 data/processed/
+!data/processed/split_summary.csv
+!data/processed/.gitkeep
 data/real_world_test/*.jpg
 data/real_world_test/*.jpeg
 data/real_world_test/*.png
